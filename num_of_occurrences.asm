@@ -10,6 +10,7 @@ section .data
 section .text
   global _start
 
+; Conta as ocorrencias do termo no texto
 number_of_occurrences:
   xor rcx, rcx
 
@@ -18,6 +19,7 @@ search_loop:
   ja count_end
   xor rdx, rdx
 
+; Compara os caracteres do termo
 compare:
   cmp rdx, r9
   je add_occ
@@ -27,6 +29,7 @@ compare:
   inc rdx
   jmp compare
 
+; Incrementa o contador de ocorrencias
 add_occ:
   inc byte [occ]
 
@@ -37,6 +40,7 @@ next:
 count_end:
   ret
 
+; Entrada e saida do programa
 _start:
   mov rax, 1
   mov rdi, 1
@@ -66,11 +70,13 @@ _start:
   mov r9, rax
   dec r9
 
+  ; Calcula as posicoes possiveis para a busca
   mov r10, r8
   sub r10, r9
   jc finish
   call number_of_occurrences
 
+  ; Exibe o resultado
   mov rax, 1
   mov rdi, 1
   mov rsi, result
@@ -89,8 +95,8 @@ _start:
   mov rdx, 1
   syscall
 
+; Encerra o programa
 finish:
   mov rax, 60
   xor rdi, rdi
   syscall
-
