@@ -13,7 +13,6 @@ section .bss
 section .text
 
 _start:
-
     ; Exibe a mensagem
     mov rax, 1
     mov rdi, 1
