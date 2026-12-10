@@ -2,7 +2,7 @@ global main
 extern usleep
 
 section .data
-  msg db 'Assembly Linux'
+  msg db 'Assembly Linux', 10
   len equ $ - msg
   clear db 27, '[', '2', 'J', 27, '[', 'H'
   clear_len equ $ - clear
