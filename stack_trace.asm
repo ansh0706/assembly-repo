@@ -1,6 +1,6 @@
 ; ==========================================
 ; stack-trace
-; Rastreamento de chamadas da pilha
+; Rastreamento de pilha em assembly
 ; Arquitetura: x86-64
 ; Sintaxe: NASM
 ; Versao: 1.0
