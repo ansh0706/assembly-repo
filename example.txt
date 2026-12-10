@@ -1,4 +1,4 @@
 Linux é um sistema operacional.
 O Assembly permite programar em baixo nível.
-Este programa utiliza syscalls do Linux para ler arquivos.
+Este programa utiliza syscalls para ler arquivos.
 A leitura é realizada em blocos de 4096 bytes.
