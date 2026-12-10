@@ -28,7 +28,7 @@ loop:
   je print
   jmp loop
 
-; Verifica a idade
+; Compara a idade inicial (20) com a idade minima (18)
 _start:
   mov edx, 18
   mov edi, 20
