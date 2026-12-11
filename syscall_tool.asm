@@ -69,7 +69,7 @@ write_all:
     mov rsi, r12
     mov rdx, r13
     syscall
-     ; Verifica se a escrita retornou erro
+    ; Verifica se a escrita retornou erro
     test rax, rax
     js .write_error
     ; Verifica se nenhum byte foi escrito
