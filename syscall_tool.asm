@@ -105,7 +105,7 @@ write_all:
 
 read_file:
 
-    ; Abre o arquivo em modo somente leitura
+    ; Abre o arquivo em modo de leitura
     mov rax, 2
     mov rsi, 0
     mov rdx, 0
