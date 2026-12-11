@@ -44,7 +44,7 @@ section .text
 ; Escreve todos os bytes solicitados.
 ;
 ; Entrada:
-; RDI = descritor do arquivo
+; RDI = descritor de destino (arquivo ou terminal)
 ; RSI = endereco dos dados
 ; RDX = quantidade de bytes
 ; ==========================================
@@ -69,10 +69,10 @@ write_all:
     mov rsi, r12
     mov rdx, r13
     syscall
-
+     ; Verifica se a escrita retornou erro
     test rax, rax
     js .write_error
-
+    ; Verifica se nenhum byte foi escrito
     test rax, rax
     jz .write_error
 
@@ -97,7 +97,6 @@ write_all:
     pop r12
 
     ret
-
 
 ; ==========================================
 ; read_file
@@ -240,7 +239,6 @@ _start:
     mov rdi, [rsp + 16]
     jmp .execute
 
-
 ; ==========================================
 ; Solicita o caminho ao usuario
 ; ==========================================
@@ -283,7 +281,7 @@ _start:
 
 .check_cr:
 
-    ; Remove retorno de carro, se existir
+    ; Remove o caractere CR '\r' (código 13 na tabela ASCII), usado em quebras de linha do Windows
     test rbx, rbx
     jz .input_error
 
@@ -340,4 +338,3 @@ _start:
     mov rax, 60
     mov rdi, 1
     syscall
-
