@@ -1,3 +1,11 @@
+; ==========================================
+; Hello World
+; Arquitetura: x86-64 (64 bits)
+; Sistema: Linux
+; Sintaxe: NASM
+; Syscalls: Convenção de 64 bits
+; ==========================================
+
 global _start
 
 section .text
