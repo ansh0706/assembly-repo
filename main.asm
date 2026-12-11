@@ -1,6 +1,6 @@
 ; ==========================================
 ; Hello World
-; Arquitetura: x86-64 (64 bits)
+; Arquitetura: x86-64
 ; Sistema: Linux
 ; Sintaxe: NASM
 ; Syscalls: Convenção de 64 bits
