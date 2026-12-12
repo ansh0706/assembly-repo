@@ -9,7 +9,6 @@
 global _start
 
 section .data
-
     ; Mensagens do programa
     prompt db "Digite o caminho do arquivo: "
     prompt_len equ $ - prompt
@@ -30,7 +29,6 @@ section .data
     erro_escrita_len equ $ - erro_escrita
 
 section .bss
-
     ; Buffer para armazenar o caminho
     path_buffer resb 4096
 
@@ -50,7 +48,6 @@ section .text
 ; ==========================================
 
 write_all:
-
     push r12
     push r13
     push r15
@@ -60,7 +57,6 @@ write_all:
     mov r13, rdx
 
 .write_loop:
-
     test r13, r13
     jz .write_success
 
@@ -82,16 +78,13 @@ write_all:
     jmp .write_loop
 
 .write_success:
-
     xor rax, rax
     jmp .write_end
 
 .write_error:
-
     mov rax, -1
 
 .write_end:
-
     pop r15
     pop r13
     pop r12
@@ -104,7 +97,6 @@ write_all:
 ; ==========================================
 
 read_file:
-
     ; Abre o arquivo em modo de leitura
     mov rax, 2
     mov rsi, 0
@@ -118,7 +110,6 @@ read_file:
     mov r14, rax
 
 .read_loop:
-
     ; Le ate 4096 bytes
     mov rax, 0
     mov rdi, r14
@@ -145,7 +136,6 @@ read_file:
     jmp .read_loop
 
 .read_finished:
-
     ; Fecha o arquivo
     mov rax, 3
     mov rdi, r14
@@ -158,7 +148,6 @@ read_file:
     ret
 
 .open_error:
-
     mov rdi, 2
     lea rsi, [rel erro_abertura]
     mov rdx, erro_abertura_len
@@ -168,7 +157,6 @@ read_file:
     ret
 
 .read_error:
-
     ; Fecha o arquivo antes de informar o erro
     mov rax, 3
     mov rdi, r14
@@ -183,7 +171,6 @@ read_file:
     ret
 
 .write_error:
-
     mov rax, 3
     mov rdi, r14
     syscall
@@ -197,7 +184,6 @@ read_file:
     ret
 
 .close_error:
-
     mov rdi, 2
     lea rsi, [rel erro_leitura]
     mov rdx, erro_leitura_len
@@ -212,7 +198,6 @@ read_file:
 ; ==========================================
 
 _start:
-
     ; Verifica a quantidade de argumentos
     mov rax, [rsp]
 
@@ -235,7 +220,6 @@ _start:
 ; ==========================================
 
 .argument:
-
     mov rdi, [rsp + 16]
     jmp .execute
 
@@ -244,7 +228,6 @@ _start:
 ; ==========================================
 
 .interactive:
-
     mov rdi, 1
     lea rsi, [rel prompt]
     mov rdx, prompt_len
@@ -280,7 +263,6 @@ _start:
     dec rbx
 
 .check_cr:
-
     ; Remove o caractere CR '\r' (código 13 na tabela ASCII), usado em quebras de linha do Windows
     test rbx, rbx
     jz .input_error
@@ -291,7 +273,6 @@ _start:
     mov byte [rdi + rbx - 1], 0
 
 .check_empty:
-
     cmp byte [rdi], 0
     je .input_error
 
@@ -302,7 +283,6 @@ _start:
 ; ==========================================
 
 .execute:
-
     call read_file
 
     test rax, rax
@@ -315,7 +295,6 @@ _start:
 ; ==========================================
 
 .input_error:
-
     mov rdi, 2
     lea rsi, [rel erro_entrada]
     mov rdx, erro_entrada_len
@@ -328,13 +307,11 @@ _start:
 ; ==========================================
 
 .exit_success:
-
     mov rax, 60
     xor rdi, rdi
     syscall
 
 .exit_error:
-
     mov rax, 60
     mov rdi, 1
     syscall
