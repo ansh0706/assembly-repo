@@ -1,9 +1,9 @@
 ; ==========================================
 ; stack-trace
 ; Rastreamento de pilha em assembly
+; Sistema: Linux
 ; Arquitetura: x86-64
 ; Sintaxe: NASM
-; Syscalls: Convenção de 64 bits
 ; ==========================================
 
 section .text
