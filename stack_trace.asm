@@ -3,7 +3,7 @@
 ; Rastreamento de pilha em assembly
 ; Arquitetura: x86-64
 ; Sintaxe: NASM
-; Versao: 1.0
+; Syscalls: Convenção de 64 bits
 ; ==========================================
 
 section .text
